@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Análisis interactivo de la Neuropirámide aplicada a casos de estudio de Vans y Starbucks">
+    <meta name="theme-color" content="#050505">
+    <title>Neuropirámide | Análisis Aplicado - UVEG</title>
+    
+    <link rel="preload" href="logo-uveg.svg" as="image">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+    
+    <style>
+        :root{--maze-bg:#050505;--maze-card:rgba(255,255,255,.015);--text-primary:#D1D1D1;--text-bright:#FFF;--text-secondary:#888;--gray-dark:#1a1a1a;--gray-medium:#333;--gray-light:#ccc;--font-main:"Helvetica Neue",Helvetica,Arial,sans-serif}*{margin:0;padding:0;box-sizing:border-box;font-family:var(--font-main)!important;scroll-behavior:smooth}body{background-color:var(--maze-bg);color:var(--text-primary);overflow-x:hidden;line-height:1.4;-webkit-font-smoothing:antialiased;position:relative;contain:layout style paint}.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#fff,#888);width:0%;z-index:3000;transition:width .3s ease}#neural-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.85;contain:strict}.nav-bar{position:fixed;top:0;left:0;right:0;background:rgba(5,5,5,.5);backdrop-filter:blur(40px);z-index:2000;padding:1.2rem 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.03);transition:all .4s ease;contain:layout}.nav-bar.scrolled{background:rgba(5,5,5,.8);border-bottom-color:rgba(255,255,255,.1)}.nav-links{display:flex;gap:2.5rem;align-items:center}.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;transition:all .4s ease;position:relative}.nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--gray-light);transition:width .4s ease}.nav-links a:hover{color:var(--text-bright)}.nav-links a:hover::after{width:100%}.nav-links a.active{color:var(--gray-light)}.nav-links a.active::after{width:100%}.dropdown{position:relative}.dropdown-toggle{cursor:pointer;display:flex;align-items:center;gap:.5rem;color:var(--text-secondary);text-decoration:none;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;transition:all .4s ease}.dropdown-toggle:hover{color:var(--text-bright)}.dropdown-menu{position:absolute;top:100%;right:0;background:rgba(5,5,5,.95);backdrop-filter:blur(40px);border:1px solid rgba(255,255,255,.1);border-radius:12px;min-width:200px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:all .4s ease;z-index:2001;margin-top:.5rem}.dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}.dropdown-menu a{display:block;padding:.8rem 1.5rem;color:var(--text-secondary);text-decoration:none;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;transition:all .3s ease;border-bottom:1px solid rgba(255,255,255,.05)}.dropdown-menu a:last-child{border-bottom:0}.dropdown-menu a:hover{background:rgba(255,255,255,.05);color:var(--text-bright);padding-left:2rem}.logo{display:flex;align-items:center;justify-content:center;transition:all .4s ease;min-width:80px;height:50px}.logo img{max-width:100%;max-height:100%;width:auto;height:auto;transition:all .4s ease;filter:brightness(0) invert(1)}.logo:hover img{filter:brightness(0) invert(1.1);transform:scale(1.05)}.section{min-height:100vh;padding:140px 5%;display:flex;flex-direction:column;justify-content:center;position:relative;opacity:0;animation:fadeInSection .8s ease forwards;z-index:10;contain:layout}.title{font-size:clamp(2rem,6vw,4.5rem);font-weight:700;letter-spacing:-2px;margin-bottom:1.5rem;color:var(--text-bright);line-height:.95;animation:titleGlow .8s ease}.brand-header{margin-bottom:3rem;padding-left:0;transition:all .6s ease}.brand-header h2{font-size:clamp(2rem,6vw,4rem);letter-spacing:-2px;text-transform:uppercase;color:var(--text-bright);margin-bottom:.5rem;transition:all .4s ease}.brand-header:hover h2{color:var(--gray-light)}.timeline-container{position:relative;max-width:1400px;margin:4rem auto;padding:3rem 0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}.timeline-wrapper{display:flex;gap:1.5rem;min-width:min-content;padding:2rem 0;position:relative}.timeline-line{position:absolute;top:50%;left:0;right:0;height:3px;background:linear-gradient(to right,rgba(255,255,255,.1),rgba(255,255,255,.05),transparent);z-index:0;transform:translateY(-50%)}.timeline-item{flex:0 0 auto;width:200px;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;opacity:0;animation:fadeInTimeline .8s ease forwards;will-change:transform}.timeline-item:nth-child(1){animation-delay:.1s}.timeline-item:nth-child(2){animation-delay:.2s}.timeline-item:nth-child(3){animation-delay:.3s}.timeline-item:nth-child(4){animation-delay:.4s}.timeline-item:nth-child(5){animation-delay:.5s}.timeline-item:nth-child(6){animation-delay:.6s}.timeline-dot{width:20px;height:20px;background:var(--text-bright);border:3px solid var(--maze-bg);border-radius:50%;z-index:2;box-shadow:0 0 20px rgba(255,255,255,.4);margin-bottom:1.5rem;flex-shrink:0}.timeline-content{background:linear-gradient(135deg,rgba(26,26,26,.4),rgba(51,51,51,.2));border:1px solid rgba(255,255,255,.05);border-radius:15px;padding:1.5rem;backdrop-filter:blur(15px);cursor:pointer;transition:all .5s cubic-bezier(.19,1,.22,1);position:relative;overflow:hidden;min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;will-change:transform,background}.timeline-content:hover{background:linear-gradient(135deg,rgba(51,51,51,.6),rgba(76,76,76,.4));border-color:rgba(204,204,204,.3);transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.6)}.timeline-level{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-secondary);margin-bottom:.4rem}.timeline-title{font-size:.95rem;font-weight:700;color:var(--text-bright);letter-spacing:.5px;text-transform:uppercase;line-height:1.2}.timeline-description{font-size:.8rem;color:var(--text-primary);line-height:1.5;opacity:0;max-height:0;transition:all .5s cubic-bezier(.19,1,.22,1);overflow:hidden;margin-top:0}.timeline-content:hover .timeline-description{opacity:1;max-height:150px;margin-top:.8rem}.timeline-content:hover .timeline-title,.timeline-content:hover .timeline-level{opacity:0;transform:translateY(-10px);pointer-events:none}.cards-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;width:100%;margin-top:2rem}.analysis-card{background:linear-gradient(135deg,rgba(26,26,26,.4),rgba(51,51,51,.2));border-radius:20px;padding:2rem;backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:all .7s cubic-bezier(.19,1,.22,1);cursor:pointer;position:relative;overflow:hidden;min-height:250px;perspective:1000px;will-change:transform,background}.analysis-card:hover{background:linear-gradient(135deg,rgba(51,51,51,.6),rgba(76,76,76,.4));border-color:rgba(204,204,204,.3);transform:translateY(-10px);box-shadow:0 30px 60px rgba(0,0,0,.6)}.card-header{display:flex;flex-direction:column;align-items:center;gap:1.2rem;transition:all .5s cubic-bezier(.19,1,.22,1);z-index:2;position:relative}.analysis-card:hover .card-header{opacity:0;transform:translateY(-20px) scale(.8);pointer-events:none}.card-icon{width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:transparent;border-radius:50%;border:1px solid rgba(255,255,255,.1);transition:all .5s ease;will-change:transform}.card-icon svg{width:32px;height:32px;color:var(--text-bright);stroke-width:1;transition:all .5s ease}.analysis-card:hover .card-icon{border-color:var(--gray-light);background:rgba(255,255,255,.05);transform:scale(1.1)}.card-title-section{display:flex;flex-direction:column;align-items:center}.card-level{font-size:.6rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:3px;margin-bottom:.5rem}.card-title{font-size:1rem;font-weight:700;color:var(--text-bright);text-transform:uppercase;letter-spacing:2px}.card-content{position:absolute;top:0;left:0;right:0;bottom:0;padding:2rem;color:var(--text-primary);font-size:.95rem;line-height:1.7;opacity:0;transform:translateY(30px);transition:all .5s cubic-bezier(.19,1,.22,1);background:linear-gradient(135deg,rgba(26,26,26,.95),rgba(51,51,51,.85));z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center;border-radius:20px}.analysis-card:hover .card-content{opacity:1;transform:translateY(0);pointer-events:auto}.conclusion-text{max-width:900px;margin:0 auto;color:var(--text-secondary);font-size:1rem;line-height:1.8;text-align:justify}.source-list{list-style:none;margin-top:2rem}.source-list li{font-size:.85rem;color:var(--text-secondary);margin-bottom:.8rem;padding-left:1.5rem;position:relative;transition:all .4s ease;cursor:pointer}.source-list li:hover{color:var(--gray-light);padding-left:2rem}.source-list li::before{content:"→";position:absolute;left:0;color:var(--gray-light);opacity:0;transition:all .4s ease}.source-list li:hover::before{opacity:1}.scroll-indicator{position:fixed;bottom:30px;right:30px;width:50px;height:50px;border:2px solid rgba(204,204,204,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .4s ease;z-index:1000;opacity:0;pointer-events:none}.scroll-indicator.show{opacity:1;pointer-events:all}.scroll-indicator:hover{border-color:var(--gray-light);background:rgba(255,255,255,.05);transform:scale(1.1)}.scroll-indicator svg{width:24px;height:24px;color:var(--gray-light);animation:bounce 2s infinite}.quote-section{max-width:1000px;margin:4rem auto;text-align:center;padding:2rem 5%}.quote-section p{font-size:clamp(1.2rem,4vw,2rem);font-style:italic;color:var(--text-bright);line-height:1.8;margin-bottom:2rem;font-weight:300;letter-spacing:.5px}.quote-section .author{font-size:.9rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:2px;font-weight:700}.id-bar{padding:1.5rem 2rem;background:rgba(255,255,255,.02);border-radius:100px;display:flex;gap:2rem;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.05);text-align:center;align-items:center;justify-content:center;flex-wrap:wrap}.id-bar div{flex:1;min-width:150px}.id-bar span{font-size:.6rem;text-transform:uppercase;letter-spacing:2px;color:var(--text-secondary);display:block;margin-bottom:.3rem}.id-bar p{font-size:.85rem;color:var(--text-bright);font-weight:600}.pdf-download-section{display:flex;justify-content:center;padding:3rem 5%;background:linear-gradient(135deg,rgba(26,26,26,.4),rgba(51,51,51,.2));border-top:1px solid rgba(255,255,255,.05)}.pdf-button{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.05));border:2px solid rgba(204,204,204,.5);color:var(--text-bright);padding:1rem 3rem;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;border-radius:50px;cursor:pointer;transition:all .4s ease;display:flex;align-items:center;gap:.8rem;will-change:transform}.pdf-button:hover{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.08));border-color:var(--gray-light);transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,255,255,.1)}.pdf-button svg{width:20px;height:20px}@keyframes fadeInSection{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes titleGlow{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeInTimeline{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@media (max-width:1024px){.timeline-container{overflow-x:auto;-webkit-overflow-scrolling:touch}.timeline-item{width:180px}}@media (max-width:768px){.nav-links{gap:1.5rem}.section{padding:120px 5%;min-height:auto}.cards-container{grid-template-columns:1fr}.brand-header h2{font-size:clamp(1.5rem,5vw,2.5rem)}.title{font-size:clamp(1.5rem,5vw,3rem)}.quote-section p{font-size:clamp(1rem,3vw,1.5rem)}.id-bar{flex-direction:column;gap:1rem;padding:1.5rem}.id-bar div{width:100%}.timeline-item{width:160px}.timeline-content{padding:1.2rem;min-height:130px}.timeline-title{font-size:.85rem}.pdf-button{padding:.8rem 2rem;font-size:.8rem}}@media (max-width:480px){.nav-bar{padding:1rem 3%}.logo{min-width:60px}.section{padding:100px 4%}.brand-header{margin-bottom:2rem}.brand-header h2{font-size:clamp(1.2rem,4vw,2rem)}.title{font-size:clamp(1.2rem,4vw,2rem)}.cards-container{gap:1.5rem}.analysis-card{min-height:200px;padding:1.5rem}.card-icon{width:50px;height:50px}.card-title{font-size:.85rem}.quote-section{padding:1.5rem 3%}.quote-section p{font-size:clamp(.9rem,2.5vw,1.2rem);margin-bottom:1.5rem}.timeline-item{width:140px}.timeline-content{padding:1rem;min-height:120px}.timeline-title{font-size:.75rem}.timeline-level{font-size:.6rem}.conclusion-text{font-size:.95rem}.pdf-button{padding:.7rem 1.5rem;font-size:.7rem;flex-direction:column;gap:.5rem}.pdf-download-section{padding:2rem 4%}}@media print{.nav-bar,.scroll-indicator,.pdf-download-section{display:none}}
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar"></div>
+    <canvas id="neural-canvas"></canvas>
+
+    <nav class="nav-bar">
+        <div class="logo">
+            <img src="logo-uveg.svg" alt="UVEG Logo" title="Universidad Virtual del Estado de Guanajuato" loading="lazy" width="60" height="40">
+        </div>
+        <div class="nav-links">
+            <a href="#vans-analysis" class="nav-link">Vans</a>
+            <a href="#starbucks-analysis" class="nav-link">Starbucks</a>
+            <div class="dropdown">
+                <span class="dropdown-toggle nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></span>
+                <div class="dropdown-menu">
+                    <a href="#portada" class="nav-link">Portada</a>
+                    <a href="#introduccion" class="nav-link">Introducción</a>
+                    <a href="#conclusion-final" class="nav-link">Conclusión</a>
+                    <a href="#bibliografia" class="nav-link">Referencias</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="scroll-indicator" id="scrollIndicator">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </div>
+
+    <section id="portada" class="section" style="text-align:center;padding-top:100px">
+        <div style="margin-bottom:2rem">
+            <h1 class="title" style="margin-bottom:.5rem">NEUROMARKETING</h1>
+            <p style="color:var(--text-secondary);font-size:.9rem;text-transform:uppercase;letter-spacing:4px">Análisis Aplicado de la Neuropirámide</p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            <div class="timeline-wrapper">
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-level">Nivel I</div><div class="timeline-title">Activación Sensorial</div><div class="timeline-description">Estímulos visuales, sonoros y táctiles que rompen el patrón cotidiano.</div></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-level">Nivel II</div><div class="timeline-title">Atención Focalizada</div><div class="timeline-description">Selección y priorización del mensaje sobre el ruido del entorno.</div></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-level">Nivel III</div><div class="timeline-title">Conexión Emocional</div><div class="timeline-description">Vínculo con emociones profundas y asociaciones duraderas.</div></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-level">Nivel IV</div><div class="timeline-title">Análisis Cognitivo</div><div class="timeline-description">Asociación con comunidad, identidad y significado racional.</div></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-level">Nivel V</div><div class="timeline-title">Filtro Regulador</div><div class="timeline-description">Validación de autenticidad, ética y coherencia de valores.</div></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-level">Nivel VI</div><div class="timeline-title">Acción e Identidad</div><div class="timeline-description">Integración en el yo: lealtad profunda y consumo recurrente.</div></div></div>
+            </div>
+        </div>
+
+        <div style="width:100%;display:flex;justify-content:center;margin-top:3rem">
+            <div class="id-bar">
+                <div><span>Presenta</span><p>José Antonio Lorenzo Mora</p></div>
+                <div><span>Revisa</span><p>Eva María Alonso Zaragoza</p></div>
+                <div><span>Matrícula</span><p>25 02 330 7</p></div>
+                <div><span>Fecha</span><p>15 de Julio de 2026</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="introduccion" class="section">
+        <div class="brand-header"><h2>Introducción</h2></div>
+        <div class="conclusion-text">La neuropirámide es un modelo fundamental en el neuromarketing que describe los seis niveles de procesamiento cerebral que ocurren cuando un consumidor se expone a un estímulo de marketing. Estos niveles, desde la atención inicial hasta la acción final, son cruciales para entender cómo las marcas pueden influir en nuestras decisiones de compra. Comprender estos elementos es esencial para cualquier profesional del marketing, ya que permite crear campañas más efectivas que no solo capten la atención, sino que generen conexiones emocionales profundas y duraderas con los consumidores. La neuropirámide nos enseña que el marketing efectivo no es solo sobre vender productos, sino sobre crear experiencias que resuenen con los valores, emociones y necesidades de nuestro público objetivo. En este análisis, examinaremos cómo dos marcas líderes Vans y Starbucks utilizan magistralmente cada nivel de la neuropirámide en sus campañas publicitarias para crear conexiones memorables con sus audiencias.</div>
+    </section>
+
+    <section id="vans-analysis" class="section">
+        <div class="brand-header"><h2>Vans: "Off the Wall"</h2><p style="color:var(--text-secondary);font-size:1.1rem">Análisis del video "Mexico Skate Team takes the City of Berlin"</p></div>
+        <div class="cards-container">
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><div class="card-title-section"><div class="card-level">Nivel I</div><div class="card-title">Activación Sensorial</div></div></div><div class="card-content">Branding de alto impacto que rompe patrones visuales desde el primer segundo con tenis Vans rojos en movimiento.</div></div>
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg></div><div class="card-title-section"><div class="card-level">Nivel II</div><div class="card-title">Atención Focalizada</div></div></div><div class="card-content">El ritmo del skate y la estética urbana activan vista y oído de forma simultánea con edición dinámica y lentes fisheye.</div></div>
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div><div class="card-title-section"><div class="card-level">Nivel III</div><div class="card-title">Conexión Emocional</div></div></div><div class="card-content">Valores de libertad y resiliencia generan un vínculo límbico auténtico a través de camaradería, caídas y éxitos.</div></div>
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg></div><div class="card-title-section"><div class="card-level">Nivel IV</div><div class="card-title">Análisis Cognitivo</div></div></div><div class="card-content">Vans = comunidad global de expresión personal y cultura urbana. Asociación con alto rendimiento y estilo de vida cool.</div></div>
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><path d="M20 8v6m3-3h-6"></path></svg></div><div class="card-title-section"><div class="card-level">Nivel V</div><div class="card-title">Filtro Regulador</div></div></div><div class="card-content">Marca percibida como genuina, accesible y alejada del lujo inalcanzable. Validada por la aceptación social de jóvenes.</div></div>
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div><div class="card-title-section"><div class="card-level">Nivel VI</div><div class="card-title">Acción e Identidad</div></div></div><div class="card-content">El usuario adopta 'Off the Wall' como parte de su identidad. Posiciona los tenis como herramienta necesaria para el skate.</div></div>
+        </div>
+    </section>
+
+    <section id="starbucks-analysis" class="section">
+        <div class="brand-header"><h2>Starbucks: "Conexión Humana"</h2><p style="color:var(--text-secondary);font-size:1.1rem">Análisis del video "Everything just for you" - Starbucks México</p></div>
+        <div class="cards-container">
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></div><div class="card-title-section"><div class="card-level">Nivel I</div><div class="card-title">Activación Sensorial</div></div></div><div class="card-content">Aromas de café tostado y texturas cálidas crean una atmósfera reconocible que rompe el patrón cotidiano.</div></div>
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div><div class="card-title-section"><div class="card-level">Nivel II</div><div class="card-title">Atención Focalizada</div></div></div><div class="card-content">El nombre escrito a mano en el vaso captura el foco de forma inmediata, seguido de cambios rápidos a plantaciones de café.</div></div>
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div><div class="card-title-section"><div class="card-level">Nivel III</div><div class="card-title">Conexión Emocional</div></div></div><div class="card-content">Sentirse 'visto' genera placer que trasciende el consumo de café. Calidez y confort mediante iluminación y personalización.</div></div>
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div><div class="card-title-section"><div class="card-level">Nivel IV</div><div class="card-title">Análisis Cognitivo</div></div></div><div class="card-content">El cerebro justifica el valor premium con narrativa de calidad y origen ético. Experiencia personalizada "solo para ti".</div></div>
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="card-title-section"><div class="card-level">Nivel V</div><div class="card-title">Filtro Regulador</div></div></div><div class="card-content">Los sellos de responsabilidad social alinean la compra con los valores. Consistencia entre promesa y experiencia visual.</div></div>
+            <div class="analysis-card"><div class="card-header"><div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div><div class="card-title-section"><div class="card-level">Nivel VI</div><div class="card-title">Acción e Identidad</div></div></div><div class="card-content">Consumo recurrente: ser parte de una experiencia superior al producto. La cafetería se integra en la identidad personal.</div></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="quote-section">
+            <p>"El neuromarketing no es una técnica para manipular la mente del consumidor; es una disciplina científica que ayuda a comprenderla para diseñar productos y servicios que realmente satisfagan sus necesidades."</p>
+            <div class="author">Braidot, N. (2009)</div>
+        </div>
+    </section>
+
+    <section id="conclusion-final" class="section">
+        <div class="brand-header"><h2>Conclusión Final</h2></div>
+        <div class="conclusion-text">El análisis de estos dos casos de estudio revela una verdad fundamental sobre el neuromarketing: las marcas más exitosas no venden productos, sino experiencias y emociones. La neuropirámide nos proporciona un marco para entender cómo nuestros cerebros procesan la información de marketing en múltiples niveles simultáneamente. Tanto Vans como Starbucks demuestran maestría en la aplicación de estos principios. Vans captura la adrenalina, la libertad y la pertenencia a través de la acción y la emoción, mientras que Starbucks crea conexión mediante la personalización, la narrativa y el cuidado. Ambas marcas entienden que el viaje del consumidor a través de la neuropirámide es lo que determina el éxito de una campaña. En nuestra vida cotidiana, estamos constantemente expuestos a estímulos de marketing que buscan navegar por estos seis niveles. Comprender cómo funcionan nos hace consumidores más conscientes y nos permite apreciar la sofisticación detrás de las campañas que nos rodean. El neuromarketing no es manipulación, sino un profundo entendimiento de cómo funcionamos como seres humanos.</div>
+    </section>
+
+    <section id="bibliografia" class="section">
+        <div class="brand-header"><h2>Referencias Bibliográficas</h2></div>
+        <ul class="source-list">
+            <li>Romano, J. (2012). <em>Neuropirámide.</em> Editorial Planeta.</li>
+            <li>Mercadotecnia Total. (2017). <em>Neuropirámide de Romano, Base del Neuromarketing.</em></li>
+            <li>Enrique Digital. (2018). <em>Los seis niveles del neuromarketing.</em></li>
+            <li>Vans. (2023). <em>Mexico Skate Team takes the City of Berlin</em> [Video]. YouTube.</li>
+            <li>Starbucks México. (2015). <em>Everything just for you</em> [Video]. YouTube.</li>
+            <li>Braidot, N. (2009). <em>Neuromarketing en acción.</em> Editorial Granica.</li>
+        </ul>
+    </section>
+
+    <section class="pdf-download-section">
+        <button class="pdf-button" onclick="descargarPDF()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Descargar PDF
+        </button>
+    </section>
+
+    <script>
+        const config={particleCount:50,particleDistance:120};
+        let lastScrollTime=0,scrollTicking=!1,animationFrameId=null;
+        const canvas=document.getElementById('neural-canvas'),ctx=canvas.getContext('2d',{alpha:!0});
+        let particles=[],canvasWidth=window.innerWidth,canvasHeight=window.innerHeight;
+
+        function initCanvas(){
+            canvas.width=canvasWidth;
+            canvas.height=canvasHeight;
+            particles=[];
+            for(let i=0;i<config.particleCount;i++){
+                particles.push({
+                    x:Math.random()*canvasWidth,
+                    y:Math.random()*canvasHeight,
+                    vx:(Math.random()-.5)*.3,
+                    vy:(Math.random()-.5)*.3,
+                    r:Math.random()*1.5+.5
+                });
+            }
+        }
+
+        function draw(){
+            ctx.clearRect(0,0,canvasWidth,canvasHeight);
+            ctx.fillStyle='rgba(255,255,255,0.15)';
+            ctx.strokeStyle='rgba(255,255,255,0.08)';
+            
+            for(let i=0;i<particles.length;i++){
+                const p=particles[i];
+                p.x+=p.vx;
+                p.y+=p.vy;
+                
+                if(p.x<0||p.x>canvasWidth)p.vx*=-1;
+                if(p.y<0||p.y>canvasHeight)p.vy*=-1;
+                
+                p.x=Math.max(0,Math.min(canvasWidth,p.x));
+                p.y=Math.max(0,Math.min(canvasHeight,p.y));
+                
+                ctx.beginPath();
+                ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+                ctx.fill();
+                
+                for(let j=i+1;j<particles.length;j++){
+                    const p2=particles[j];
+                    const dx=p.x-p2.x;
+                    const dy=p.y-p2.y;
+                    const distSq=dx*dx+dy*dy;
+                    const maxDistSq=config.particleDistance*config.particleDistance;
+                    
+                    if(distSq<maxDistSq){
+                        const dist=Math.sqrt(distSq);
+                        ctx.lineWidth=(1-dist/config.particleDistance)*.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x,p.y);
+                        ctx.lineTo(p2.x,p2.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            animationFrameId=requestAnimationFrame(draw);
+        }
+
+        let resizeTimeout;
+        window.addEventListener('resize',()=>{
+            clearTimeout(resizeTimeout);
+            resizeTimeout=setTimeout(()=>{
+                canvasWidth=window.innerWidth;
+                canvasHeight=window.innerHeight;
+                initCanvas();
+            },250);
+        },{passive:!0});
+
+        function handleScroll(){
+            lastScrollTime=Date.now();
+            if(!scrollTicking){
+                window.requestAnimationFrame(updateScroll);
+                scrollTicking=!0;
+            }
+        }
+
+        function updateScroll(){
+            const scrollHeight=document.documentElement.scrollHeight-window.innerHeight;
+            const scrolled=(window.scrollY/scrollHeight)*100;
+            document.querySelector('.progress-bar').style.width=scrolled+'%';
+            
+            const navBar=document.querySelector('.nav-bar');
+            const scrollIndicator=document.getElementById('scrollIndicator');
+            
+            if(window.scrollY>50){
+                navBar.classList.add('scrolled');
+                scrollIndicator.classList.add('show');
+            }else{
+                navBar.classList.remove('scrolled');
+                scrollIndicator.classList.remove('show');
+            }
+
+            const sections=document.querySelectorAll('.section');
+            const navLinks=document.querySelectorAll('.nav-link');
+            let current='';
+
+            for(let i=0;i<sections.length;i++){
+                if(window.pageYOffset>=sections[i].offsetTop-200){
+                    current=sections[i].getAttribute('id');
+                }
+            }
+            
+            for(let i=0;i<navLinks.length;i++){
+                navLinks[i].classList.remove('active');
+                if(navLinks[i].getAttribute('href')&&navLinks[i].getAttribute('href').includes(current)){
+                    navLinks[i].classList.add('active');
+                }
+            }
+
+            scrollTicking=!1;
+        }
+
+        window.addEventListener('scroll',handleScroll,{passive:!0});
+        document.getElementById('scrollIndicator').addEventListener('click',()=>{
+            window.scrollTo({top:0,behavior:'smooth'});
+        });
+
+        function descargarPDF(){
+            const opt={
+                margin:10,
+                filename:'Neuropiramide_Analisis.pdf',
+                image:{type:'jpeg',quality:.95},
+                html2canvas:{scale:2,useCORS:!0},
+                jsPDF:{orientation:'portrait',unit:'mm',format:'a4'}
+            };
+            
+            if(typeof html2pdf!=='undefined'){
+                html2pdf().set(opt).from(document.body).save();
+            }
+        }
+
+        initCanvas();
+        draw();
+
+        if('IntersectionObserver' in window){
+            const imageObserver=new IntersectionObserver((entries,observer)=>{
+                entries.forEach(entry=>{
+                    if(entry.isIntersecting){
+                        const img=entry.target;
+                        img.src=img.dataset.src;
+                        img.removeAttribute('data-src');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('img[data-src]').forEach(img=>imageObserver.observe(img));
+        }
+    </script>
+    <script async src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
